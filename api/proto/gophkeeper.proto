@@ -1,0 +1,215 @@
+syntax = "proto3";
+
+package gophkeeper;
+
+
+import "google/protobuf/timestamp.proto";
+
+service Gophkeeper {
+    rpc Register(RegisterRequest) returns (RegisterResponse);
+    rpc Login(LoginRequest) returns (LoginResponse);
+    
+    rpc CreateCredential(CreateCredentialRequest) returns (CreateCredentialResponse);
+    rpc UpdateCredential(UpdateCredentialRequest) returns (UpdateCredentialResponse);
+    rpc DeleteCredential(DeleteCredentialRequest) returns (DeleteCredentialResponse);
+    rpc ListCredential(ListCredentialRequest) returns (ListCredentialResponse);
+    
+    rpc CreateText(CreateTextRequest) returns (CreateTextResponse);
+    rpc UpdateText(UpdateTextRequest) returns (UpdateTextResponse);
+    rpc DeleteText(DeleteTextRequest) returns (DeleteTextResponse);
+    rpc ListText(ListTextRequest) returns (ListTextResponse);
+    
+    rpc CreateBinary(CreateBinaryRequest) returns (CreateBinaryResponse);
+    rpc UpdateBinary(UpdateBinaryRequest) returns (UpdateBinaryResponse);
+    rpc DeleteBinary(DeleteBinaryRequest) returns (DeleteBinaryResponse);
+    rpc ListBinary(ListBinaryRequest) returns (ListBinaryResponse);
+    
+    rpc CreateCard(CreateCardRequest) returns (CreateCardResponse);
+    rpc UpdateCard(UpdateCardRequest) returns (UpdateCardResponse);
+    rpc DeleteCard(DeleteCardRequest) returns (DeleteCardResponse);
+    rpc ListCard(ListCardRequest) returns (ListCardResponse);
+}
+
+message RegisterRequest {
+    string email = 1;
+    string password = 2;
+}
+message RegisterResponse {
+    string token = 1;
+}
+
+message LoginRequest {
+    string email = 1;
+    string password = 2;
+}
+message LoginResponse {
+    string token = 1;
+}
+
+message CreateCredentialRequest {
+    string title = 1;
+    string login = 2;
+    string password = 3;
+    string meta = 4;
+}
+message CreateCredentialResponse {
+    string id = 1;
+}
+
+message UpdateCredentialRequest {
+    string id = 1;
+    string title = 2;
+    string login = 3;
+    string password = 4;
+    string meta = 5;
+    int32 version = 6;
+}
+message UpdateCredentialResponse {}
+
+message DeleteCredentialRequest {
+    string id = 1;
+}
+message DeleteCredentialResponse {}
+
+message ListCredentialRequest {
+    repeated string ids = 1;
+}
+message ListCredentialResponse {
+    message CredentialItem {
+        string id = 1;
+        string title = 2;
+        string login = 3;
+        string password = 4;
+        string meta = 5;
+        int32 version = 6;
+        google.protobuf.Timestamp created_at = 7;
+        google.protobuf.Timestamp updated_at = 8;
+    } 
+    repeated CredentialItem items = 1;
+}
+
+message CreateTextRequest {
+    string title = 1;
+    string data = 2;
+    string meta = 3;
+}
+message CreateTextResponse {
+    string id = 1;
+}
+
+message UpdateTextRequest {
+  string id = 1;
+  string title = 2;
+  string data = 3;
+  string meta = 4;
+  int32 version = 5;
+}
+message UpdateTextResponse {}
+
+message DeleteTextRequest {
+    string id = 1;
+}
+message DeleteTextResponse {}
+
+message ListTextRequest {
+    repeated string ids = 1;
+}
+message ListTextResponse {
+    message TextItem {
+        string id = 1;
+        string title = 2;
+        string data = 3;
+        string meta = 4;
+        int32 version = 5;
+        google.protobuf.Timestamp created_at = 6;
+        google.protobuf.Timestamp updated_at = 7;
+    }
+  repeated TextItem items = 1;
+}
+
+message CreateBinaryRequest {
+    string title = 1;
+    bytes data = 2;
+    string meta = 3;
+}
+message CreateBinaryResponse {
+    string id = 1;
+}
+
+message UpdateBinaryRequest {
+    string id = 1;
+    string title = 2;
+    bytes data = 3;
+    string meta = 4;
+    int32 version = 5;
+}
+message UpdateBinaryResponse {}
+
+message DeleteBinaryRequest {
+    string id = 1;
+}
+message DeleteBinaryResponse {}
+
+message ListBinaryRequest {
+    repeated string ids = 1;
+}
+message ListBinaryResponse {
+    message BinaryItem {
+        string id = 1;
+        string title = 2;
+        bytes data = 3;
+        string meta = 4;
+        int32 version = 5;
+        google.protobuf.Timestamp created_at = 6;
+        google.protobuf.Timestamp updated_at = 7;
+    }
+    repeated BinaryItem items = 1;
+}
+
+message CreateCardRequest {
+    string title = 1;
+    string card_number = 2;
+    string card_holder = 3;
+    string expiry = 4;
+    string cvv = 5;
+    string meta = 6;
+}
+message CreateCardResponse {
+    string id = 1;
+}
+
+message UpdateCardRequest {
+  string id = 1;
+  string title = 2;
+  string card_number = 3;
+  string card_holder = 4;
+  string expiry = 5;
+  string cvv = 6;
+  string meta = 7;
+  int32 version = 8;
+}
+message UpdateCardResponse {}
+
+message DeleteCardRequest {
+    string id = 1;
+}
+message DeleteCardResponse {}
+
+message ListCardRequest {
+    repeated string ids = 1;
+}
+message ListCardResponse {
+    message CardItem {
+        string id = 1;
+        string title = 2;
+        string card_number = 3;
+        string card_holder = 4;
+        string expiry = 5;
+        string cvv = 6;
+        string meta = 7;
+        int32 version = 8;
+        google.protobuf.Timestamp created_at = 9;
+        google.protobuf.Timestamp updated_at = 10;
+    }
+    repeated CardItem items = 1;
+}
